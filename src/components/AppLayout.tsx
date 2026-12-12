@@ -41,7 +41,7 @@ const moreNav = [
 export function AppLayout({ children }: { children?: ReactNode }) {
   const pathname = useRouterState({ select: (r) => r.location.pathname });
   const isActive = (to: string) => (to === "/" ? pathname === "/" : pathname.startsWith(to));
-  const { status } = useCloudSync();
+  const { status, pending } = useCloudSync();
 
   return (
     <div className="min-h-dvh w-full flex text-foreground">
@@ -70,7 +70,7 @@ export function AppLayout({ children }: { children?: ReactNode }) {
           ))}
         </NavGroup>
         <div className="mt-auto px-3 py-2">
-          <SyncBadge status={status} />
+          <SyncBadge status={status} pending={pending} />
         </div>
       </aside>
 
@@ -78,8 +78,17 @@ export function AppLayout({ children }: { children?: ReactNode }) {
         <div className="mx-auto max-w-5xl px-4 sm:px-6 py-6">{children ?? <Outlet />}</div>
       </main>
 
+      {/* Mobile sync status, kept out of the way of the bottom nav */}
+      <div className="lg:hidden fixed top-0 inset-x-0 z-30 px-4 pt-[env(safe-area-inset-top)] pointer-events-none">
+        {status !== "synced" && status !== "idle" ? (
+          <div className="mx-auto mt-2 w-fit rounded-full bg-background/80 px-3 py-1 backdrop-blur">
+            <SyncBadge status={status} pending={pending} />
+          </div>
+        ) : null}
+      </div>
+
       {/* Mobile bottom nav */}
-      <nav className="lg:hidden fixed bottom-0 inset-x-0 z-40 border-t border-border/60 glass">
+      <nav className="lg:hidden fixed bottom-0 inset-x-0 z-40 border-t border-border/60 glass pb-[env(safe-area-inset-bottom)]">
         <div className="grid grid-cols-5">
           {primaryNav.map((n) => (
             <Link
@@ -137,18 +146,32 @@ function NavItem({
     </Link>
   );
 }
-function SyncBadge({ status }: { status: import("@/lib/useCloudSync").SyncStatus }) {
+function SyncBadge({
+  status,
+  pending,
+}: {
+  status: import("@/lib/useCloudSync").SyncStatus;
+  pending: boolean;
+}) {
   const map = {
     idle: { icon: Cloud, text: "Local only", cls: "text-muted-foreground" },
     syncing: { icon: RefreshCw, text: "Syncing…", cls: "text-muted-foreground animate-pulse" },
     synced: { icon: Check, text: "Synced to cloud", cls: "text-primary" },
-    offline: { icon: CloudOff, text: "Offline — saved locally", cls: "text-amber-400" },
-    error: { icon: CloudOff, text: "Sync error", cls: "text-destructive" },
+    offline: {
+      icon: CloudOff,
+      text: pending ? "Offline — saved on this phone, will sync" : "Offline — saved on this phone",
+      cls: "text-amber-400",
+    },
+    error: {
+      icon: CloudOff,
+      text: "Sync error — data kept on this phone",
+      cls: "text-destructive",
+    },
   } as const;
   const { icon: Icon, text, cls } = map[status];
   return (
-    <div className={cn("flex items-center gap-2 text-[11px]", cls)}>
-      <Icon className="h-3.5 w-3.5" />
+    <div className={cn("flex items-center gap-2 text-[11px]", cls)} role="status">
+      <Icon className="h-3.5 w-3.5 shrink-0" />
       {text}
     </div>
   );
