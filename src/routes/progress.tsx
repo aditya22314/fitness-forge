@@ -5,18 +5,19 @@ import { useStore } from "@/lib/store";
 import { Area, AreaChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { format } from "date-fns";
 import { useState } from "react";
+import { WeightTracker } from "@/components/WeightTracker";
 
 export const Route = createFileRoute("/progress")({
   head: () => ({ meta: [{ title: "Progress — Iron" }] }),
   component: Progress,
 });
 
-const METRICS = ["weight", "bodyFat", "chest", "waist", "arms", "thighs"] as const;
+const METRICS = ["bodyFat", "chest", "waist", "arms", "thighs"] as const;
 type Metric = (typeof METRICS)[number];
 
 function Progress() {
   const { measurements, addMeasurement } = useStore();
-  const [metric, setMetric] = useState<Metric>("weight");
+  const [metric, setMetric] = useState<Metric>("bodyFat");
   const [form, setForm] = useState<Record<string, string>>({});
 
   const data = measurements
@@ -37,6 +38,10 @@ function Progress() {
   return (
     <AppLayout>
       <h1 className="text-2xl font-bold mb-4">Progress</h1>
+      <WeightTracker />
+      <h2 className="text-sm font-semibold mb-2 text-muted-foreground uppercase tracking-wider">
+        Other measurements
+      </h2>
       <div className="flex gap-2 overflow-x-auto pb-2 mb-3">
         {METRICS.map((m) => (
           <button
@@ -98,7 +103,6 @@ function Progress() {
         <div className="font-semibold mb-3">Log measurement</div>
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
           {[
-            "weight",
             "bodyFat",
             "chest",
             "waist",
