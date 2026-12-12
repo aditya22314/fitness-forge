@@ -44,7 +44,10 @@ export const saveCloudData = createServerFn({ method: "POST" })
 export const wipeCloudData = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
-    const { error } = await context.supabase.from("user_data").delete().eq("user_id", context.userId);
+    const { error } = await context.supabase
+      .from("user_data")
+      .delete()
+      .eq("user_id", context.userId);
     if (error) throw new Error(error.message);
     return { ok: true };
   });

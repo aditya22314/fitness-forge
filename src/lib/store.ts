@@ -159,7 +159,13 @@ const defaultSettings: Settings = {
 
 function seedPlans(): WorkoutPlan[] {
   const findEx = (id: string) => EXERCISE_LIBRARY.find((e) => e.id === id)!;
-  const mkPE = (id: string, sets: number, reps: number, weight: number, rest = 90): PlanExercise => {
+  const mkPE = (
+    id: string,
+    sets: number,
+    reps: number,
+    weight: number,
+    rest = 90,
+  ): PlanExercise => {
     const ex = findEx(id);
     return {
       id: `${id}-${Math.random().toString(36).slice(2, 8)}`,
@@ -221,7 +227,9 @@ export const useStore = create<StoreState>()(
     (set, get) => ({
       plans: seedPlans(),
       history: [],
-      measurements: [{ date: Date.now(), weight: 78, bodyFat: 18, chest: 100, waist: 82, arms: 36, thighs: 58 }],
+      measurements: [
+        { date: Date.now(), weight: 78, bodyFat: 18, chest: 100, waist: 82, arms: 36, thighs: 58 },
+      ],
       nutrition: [],
       supplements: [
         { id: "whey", name: "Whey Protein", dose: "30g", takenDates: [] },
@@ -318,7 +326,14 @@ export const useStore = create<StoreState>()(
       addWater: (liters) => {
         const d = today();
         const cur = get().nutrition.find((n) => n.date === d);
-        const base: NutritionEntry = cur ?? { date: d, protein: 0, carbs: 0, fat: 0, calories: 0, water: 0 };
+        const base: NutritionEntry = cur ?? {
+          date: d,
+          protein: 0,
+          carbs: 0,
+          fat: 0,
+          calories: 0,
+          water: 0,
+        };
         get().logNutrition({ ...base, water: Math.max(0, base.water + liters) });
       },
 
@@ -328,7 +343,10 @@ export const useStore = create<StoreState>()(
           supplements: get().supplements.map((s) => {
             if (s.id !== id) return s;
             const has = s.takenDates.includes(date);
-            return { ...s, takenDates: has ? s.takenDates.filter((d) => d !== date) : [...s.takenDates, date] };
+            return {
+              ...s,
+              takenDates: has ? s.takenDates.filter((d) => d !== date) : [...s.takenDates, date],
+            };
           }),
         });
       },

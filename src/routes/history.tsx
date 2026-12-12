@@ -19,7 +19,12 @@ function History() {
   const muscles = Array.from(new Set(history.flatMap((h) => h.exercises.map((e) => e.muscle))));
 
   const filtered = useMemo(() => {
-    const cutoff = filter === "week" ? subDays(new Date(), 7) : filter === "month" ? subDays(new Date(), 30) : null;
+    const cutoff =
+      filter === "week"
+        ? subDays(new Date(), 7)
+        : filter === "month"
+          ? subDays(new Date(), 30)
+          : null;
     return history.filter((h) => {
       const dateOk = cutoff ? isAfter(new Date(h.date), cutoff) : true;
       const muscleOk = muscle === "all" ? true : h.exercises.some((e) => e.muscle === muscle);
@@ -31,9 +36,11 @@ function History() {
     const map = new Map<string, number>();
     history.forEach((h) =>
       h.exercises.forEach((e) =>
-        e.sets.filter((s) => s.completed).forEach((s) => {
-          map.set(e.name, Math.max(map.get(e.name) ?? 0, s.weight));
-        }),
+        e.sets
+          .filter((s) => s.completed)
+          .forEach((s) => {
+            map.set(e.name, Math.max(map.get(e.name) ?? 0, s.weight));
+          }),
       ),
     );
     return [...map.entries()].sort((a, b) => b[1] - a[1]);
@@ -44,13 +51,25 @@ function History() {
       <h1 className="text-2xl font-bold mb-4">History</h1>
       <div className="flex flex-wrap gap-2 mb-4">
         {(["all", "week", "month"] as const).map((f) => (
-          <button key={f} onClick={() => setFilter(f)} className={`px-3 py-1.5 rounded-full text-xs ${filter === f ? "bg-primary/20 text-primary" : "bg-secondary/60 text-muted-foreground"}`}>
+          <button
+            key={f}
+            onClick={() => setFilter(f)}
+            className={`px-3 py-1.5 rounded-full text-xs ${filter === f ? "bg-primary/20 text-primary" : "bg-secondary/60 text-muted-foreground"}`}
+          >
             {f === "all" ? "All" : f === "week" ? "This week" : "This month"}
           </button>
         ))}
-        <select value={muscle} onChange={(e) => setMuscle(e.target.value)} className="bg-secondary/60 rounded-full px-3 py-1.5 text-xs">
+        <select
+          value={muscle}
+          onChange={(e) => setMuscle(e.target.value)}
+          className="bg-secondary/60 rounded-full px-3 py-1.5 text-xs"
+        >
           <option value="all">All muscles</option>
-          {muscles.map((m) => <option key={m} value={m}>{m}</option>)}
+          {muscles.map((m) => (
+            <option key={m} value={m}>
+              {m}
+            </option>
+          ))}
         </select>
       </div>
 
@@ -72,7 +91,9 @@ function History() {
       )}
 
       {filtered.length === 0 ? (
-        <GlassCard className="text-center text-muted-foreground py-10">No workouts yet. Start one from the dashboard.</GlassCard>
+        <GlassCard className="text-center text-muted-foreground py-10">
+          No workouts yet. Start one from the dashboard.
+        </GlassCard>
       ) : (
         <div className="space-y-3">
           {filtered.map((h) => (
@@ -80,11 +101,18 @@ function History() {
               <div className="flex items-center justify-between">
                 <div>
                   <div className="font-semibold">{h.name}</div>
-                  <div className="text-xs text-muted-foreground">{format(new Date(h.date), "PPP")} · {fmtDuration(h.durationSec)}</div>
+                  <div className="text-xs text-muted-foreground">
+                    {format(new Date(h.date), "PPP")} · {fmtDuration(h.durationSec)}
+                  </div>
                 </div>
                 <div className="text-right">
-                  <div className="text-lg font-bold">{h.totalVolume.toLocaleString()}<span className="text-xs text-muted-foreground ml-1">kg vol</span></div>
-                  <div className="text-xs text-muted-foreground">{h.exercises.length} exercises · {h.calories} kcal</div>
+                  <div className="text-lg font-bold">
+                    {h.totalVolume.toLocaleString()}
+                    <span className="text-xs text-muted-foreground ml-1">kg vol</span>
+                  </div>
+                  <div className="text-xs text-muted-foreground">
+                    {h.exercises.length} exercises · {h.calories} kcal
+                  </div>
                 </div>
               </div>
               {h.prsAchieved.length > 0 && (

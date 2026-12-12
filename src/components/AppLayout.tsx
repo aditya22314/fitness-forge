@@ -1,5 +1,22 @@
 import { Link, Outlet, useRouterState } from "@tanstack/react-router";
-import { Dumbbell, Home, Library, ListChecks, LineChart, History, Apple, Pill, Settings as SettingsIcon, Target, Ruler, Zap, Cloud, CloudOff, RefreshCw, Check } from "lucide-react";
+import {
+  Dumbbell,
+  Home,
+  Library,
+  ListChecks,
+  LineChart,
+  History,
+  Apple,
+  Pill,
+  Settings as SettingsIcon,
+  Target,
+  Ruler,
+  Zap,
+  Cloud,
+  CloudOff,
+  RefreshCw,
+  Check,
+} from "lucide-react";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { useCloudSync } from "@/lib/useCloudSync";
@@ -86,13 +103,25 @@ export function AppLayout({ children }: { children?: ReactNode }) {
 function NavGroup({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="mt-2">
-      <div className="px-3 pb-1 pt-2 text-[10px] uppercase tracking-wider text-muted-foreground">{label}</div>
+      <div className="px-3 pb-1 pt-2 text-[10px] uppercase tracking-wider text-muted-foreground">
+        {label}
+      </div>
       <div className="flex flex-col gap-0.5">{children}</div>
     </div>
   );
 }
 
-function NavItem({ to, label, icon: Icon, active }: { to: string; label: string; icon: React.ElementType; active: boolean }) {
+function NavItem({
+  to,
+  label,
+  icon: Icon,
+  active,
+}: {
+  to: string;
+  label: string;
+  icon: React.ElementType;
+  active: boolean;
+}) {
   return (
     <Link
       to={to}

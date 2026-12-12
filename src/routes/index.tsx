@@ -33,7 +33,9 @@ function Dashboard() {
   const streak = computeStreak(history.map((h) => h.date));
   const totalDuration = todaysHistory.reduce((a, h) => a + h.durationSec, 0);
   const totalCalories = todaysHistory.reduce((a, h) => a + h.calories, 0);
-  const currentWeight = measurements.length ? measurements[measurements.length - 1].weight : undefined;
+  const currentWeight = measurements.length
+    ? measurements[measurements.length - 1].weight
+    : undefined;
 
   // weekly chart
   const weekStart = startOfWeek(today, { weekStartsOn: 1 });
@@ -55,7 +57,9 @@ function Dashboard() {
     <AppLayout>
       <div className="flex items-end justify-between mb-6">
         <div>
-          <div className="text-xs uppercase tracking-wider text-muted-foreground">{format(today, "EEEE, MMM d")}</div>
+          <div className="text-xs uppercase tracking-wider text-muted-foreground">
+            {format(today, "EEEE, MMM d")}
+          </div>
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">
             Hey, ready to <span className="gradient-text">lift</span>?
           </h1>
@@ -79,7 +83,9 @@ function Dashboard() {
             sublabel="Today"
           />
           <div className="min-w-0 flex-1">
-            <div className="text-xs uppercase tracking-wider text-muted-foreground">Today's Workout</div>
+            <div className="text-xs uppercase tracking-wider text-muted-foreground">
+              Today's Workout
+            </div>
             <div className="text-xl font-bold truncate">{todaysPlan?.name ?? "Rest Day"}</div>
             <div className="text-sm text-muted-foreground">{todaysPlan?.muscleGroup}</div>
             <div className="mt-3 flex gap-2">
@@ -108,7 +114,11 @@ function Dashboard() {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
         <StatCard label="Duration" value={fmtDuration(totalDuration)} icon={Timer} />
         <StatCard label="Calories" value={`${totalCalories}`} icon={Flame} />
-        <StatCard label="Exercises" value={`${todaysHistory.reduce((a, h) => a + h.exercises.length, 0)}`} icon={Dumbbell} />
+        <StatCard
+          label="Exercises"
+          value={`${todaysHistory.reduce((a, h) => a + h.exercises.length, 0)}`}
+          icon={Dumbbell}
+        />
         <StatCard label="Streak" value={`${streak}d`} icon={TrendingUp} />
       </div>
 
@@ -116,7 +126,9 @@ function Dashboard() {
         <GlassCard>
           <div className="flex items-center justify-between mb-3">
             <div>
-              <div className="text-xs uppercase tracking-wider text-muted-foreground">This Week</div>
+              <div className="text-xs uppercase tracking-wider text-muted-foreground">
+                This Week
+              </div>
               <div className="font-semibold">Volume (kg)</div>
             </div>
             <Trophy className="h-4 w-4 text-accent" />
@@ -130,11 +142,20 @@ function Dashboard() {
                     <stop offset="100%" stopColor="oklch(0.78 0.19 155 / 0.2)" />
                   </linearGradient>
                 </defs>
-                <XAxis dataKey="day" tickLine={false} axisLine={false} tick={{ fill: "oklch(0.72 0.02 260)", fontSize: 11 }} />
+                <XAxis
+                  dataKey="day"
+                  tickLine={false}
+                  axisLine={false}
+                  tick={{ fill: "oklch(0.72 0.02 260)", fontSize: 11 }}
+                />
                 <YAxis hide />
                 <Tooltip
                   cursor={{ fill: "oklch(1 0 0 / 0.04)" }}
-                  contentStyle={{ background: "oklch(0.21 0.025 260)", border: "1px solid oklch(1 0 0 / 0.1)", borderRadius: 12 }}
+                  contentStyle={{
+                    background: "oklch(0.21 0.025 260)",
+                    border: "1px solid oklch(1 0 0 / 0.1)",
+                    borderRadius: 12,
+                  }}
                 />
                 <Bar dataKey="volume" fill="url(#barGrad)" radius={[8, 8, 2, 2]} />
               </BarChart>
@@ -146,16 +167,24 @@ function Dashboard() {
           <div className="text-xs uppercase tracking-wider text-muted-foreground">Body & Goal</div>
           <div className="mt-2 grid grid-cols-2 gap-3">
             <div>
-              <div className="text-3xl font-bold">{currentWeight ?? "—"}<span className="text-base text-muted-foreground ml-1">kg</span></div>
+              <div className="text-3xl font-bold">
+                {currentWeight ?? "—"}
+                <span className="text-base text-muted-foreground ml-1">kg</span>
+              </div>
               <div className="text-xs text-muted-foreground">Body weight</div>
             </div>
             <div>
-              <div className="text-3xl font-bold">{goals.targetWeight}<span className="text-base text-muted-foreground ml-1">kg</span></div>
+              <div className="text-3xl font-bold">
+                {goals.targetWeight}
+                <span className="text-base text-muted-foreground ml-1">kg</span>
+              </div>
               <div className="text-xs text-muted-foreground">Target</div>
             </div>
           </div>
           <div className="mt-4 flex items-center justify-between">
-            <div className="text-xs uppercase tracking-wider text-muted-foreground">Current Goal</div>
+            <div className="text-xs uppercase tracking-wider text-muted-foreground">
+              Current Goal
+            </div>
             <span
               className="px-3 py-1 rounded-full text-xs font-semibold text-primary-foreground"
               style={{ background: "var(--gradient-primary)" }}
@@ -169,7 +198,15 @@ function Dashboard() {
   );
 }
 
-function StatCard({ label, value, icon: Icon }: { label: string; value: string; icon: React.ElementType }) {
+function StatCard({
+  label,
+  value,
+  icon: Icon,
+}: {
+  label: string;
+  value: string;
+  icon: React.ElementType;
+}) {
   return (
     <GlassCard className="p-4">
       <div className="flex items-center justify-between">

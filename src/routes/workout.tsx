@@ -3,7 +3,17 @@ import { AppLayout } from "@/components/AppLayout";
 import { GlassCard, ProgressRing } from "@/components/GlassCard";
 import { useStore, fmtDuration } from "@/lib/store";
 import { useEffect, useMemo, useState } from "react";
-import { Check, ChevronLeft, ChevronRight, Minus, Plus, SkipForward, Square, Timer, X } from "lucide-react";
+import {
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  Minus,
+  Plus,
+  SkipForward,
+  Square,
+  Timer,
+  X,
+} from "lucide-react";
 import confetti from "canvas-confetti";
 import { toast } from "sonner";
 
@@ -13,7 +23,16 @@ export const Route = createFileRoute("/workout")({
 });
 
 function Live() {
-  const { plans, live, todaysPlanId, startWorkout, updateLive, finishWorkout, cancelWorkout, history } = useStore();
+  const {
+    plans,
+    live,
+    todaysPlanId,
+    startWorkout,
+    updateLive,
+    finishWorkout,
+    cancelWorkout,
+    history,
+  } = useStore();
   const navigate = useNavigate();
   const [now, setNow] = useState(Date.now());
   const [rest, setRest] = useState(0);
@@ -57,14 +76,23 @@ function Live() {
             {plans.map((p) => (
               <button
                 key={p.id}
-                onClick={() => { startWorkout(p.id); toast.success(`Started ${p.name}`); }}
+                onClick={() => {
+                  startWorkout(p.id);
+                  toast.success(`Started ${p.name}`);
+                }}
                 className="text-left rounded-xl border border-border/60 p-3 hover:bg-white/5 flex items-center justify-between"
               >
                 <div>
                   <div className="font-semibold">{p.name}</div>
-                  <div className="text-xs text-muted-foreground">{p.split} · {p.exercises.length} exercises</div>
+                  <div className="text-xs text-muted-foreground">
+                    {p.split} · {p.exercises.length} exercises
+                  </div>
                 </div>
-                {p.id === todaysPlanId && <span className="text-[10px] px-2 py-0.5 rounded-full bg-primary/20 text-primary">TODAY</span>}
+                {p.id === todaysPlanId && (
+                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-primary/20 text-primary">
+                    TODAY
+                  </span>
+                )}
               </button>
             ))}
           </div>
@@ -111,18 +139,40 @@ function Live() {
   return (
     <AppLayout>
       <div className="flex items-center justify-between mb-4">
-        <Link to="/" className="text-sm text-muted-foreground flex items-center gap-1"><X className="h-4 w-4" /> Exit</Link>
-        <div className="text-sm flex items-center gap-2"><Timer className="h-4 w-4 text-primary" />{fmtDuration(elapsed)}</div>
-        <button onClick={() => { cancelWorkout(); toast("Cancelled"); }} className="text-xs text-muted-foreground">Cancel</button>
+        <Link to="/" className="text-sm text-muted-foreground flex items-center gap-1">
+          <X className="h-4 w-4" /> Exit
+        </Link>
+        <div className="text-sm flex items-center gap-2">
+          <Timer className="h-4 w-4 text-primary" />
+          {fmtDuration(elapsed)}
+        </div>
+        <button
+          onClick={() => {
+            cancelWorkout();
+            toast("Cancelled");
+          }}
+          className="text-xs text-muted-foreground"
+        >
+          Cancel
+        </button>
       </div>
 
       <GlassCard className="mb-4">
         <div className="flex items-center gap-4">
-          <ProgressRing value={totalSets ? doneSets / totalSets : 0} label={`${doneSets}/${totalSets}`} sublabel="Sets" size={100} />
+          <ProgressRing
+            value={totalSets ? doneSets / totalSets : 0}
+            label={`${doneSets}/${totalSets}`}
+            sublabel="Sets"
+            size={100}
+          />
           <div className="min-w-0">
-            <div className="text-xs uppercase tracking-wider text-muted-foreground">Exercise {idx + 1} / {exercises.length}</div>
+            <div className="text-xs uppercase tracking-wider text-muted-foreground">
+              Exercise {idx + 1} / {exercises.length}
+            </div>
             <div className="text-2xl font-bold truncate">{ex.name}</div>
-            <div className="text-sm text-muted-foreground">Set {currentSet + 1} of {ex.sets.length}</div>
+            <div className="text-sm text-muted-foreground">
+              Set {currentSet + 1} of {ex.sets.length}
+            </div>
           </div>
         </div>
       </GlassCard>
@@ -140,25 +190,54 @@ function Live() {
 
       <GlassCard className="mb-3">
         <div className="grid grid-cols-2 gap-4">
-          <Counter label="Reps" value={set.reps} onChange={(v) => patchSet({ reps: Math.max(0, v) })} />
-          <Counter label="Weight (kg)" value={set.weight} step={2.5} onChange={(v) => patchSet({ weight: Math.max(0, v) })} />
+          <Counter
+            label="Reps"
+            value={set.reps}
+            onChange={(v) => patchSet({ reps: Math.max(0, v) })}
+          />
+          <Counter
+            label="Weight (kg)"
+            value={set.weight}
+            step={2.5}
+            onChange={(v) => patchSet({ weight: Math.max(0, v) })}
+          />
         </div>
         <div className="mt-4 flex gap-2">
-          <button onClick={completeSet} className="flex-1 py-3 rounded-xl font-semibold text-primary-foreground flex items-center justify-center gap-2" style={{ background: "var(--gradient-primary)", boxShadow: "var(--shadow-glow)" }}>
+          <button
+            onClick={completeSet}
+            className="flex-1 py-3 rounded-xl font-semibold text-primary-foreground flex items-center justify-center gap-2"
+            style={{ background: "var(--gradient-primary)", boxShadow: "var(--shadow-glow)" }}
+          >
             <Check className="h-4 w-4" /> Complete Set
           </button>
-          <button onClick={skipExercise} className="px-4 rounded-xl border border-border flex items-center gap-1 text-sm"><SkipForward className="h-4 w-4" /></button>
+          <button
+            onClick={skipExercise}
+            className="px-4 rounded-xl border border-border flex items-center gap-1 text-sm"
+          >
+            <SkipForward className="h-4 w-4" />
+          </button>
         </div>
       </GlassCard>
 
       <div className="flex justify-between items-center mb-3">
-        <button disabled={idx === 0} onClick={() => updateLive({ exerciseIndex: idx - 1 })} className="text-sm text-muted-foreground flex items-center gap-1 disabled:opacity-40">
+        <button
+          disabled={idx === 0}
+          onClick={() => updateLive({ exerciseIndex: idx - 1 })}
+          className="text-sm text-muted-foreground flex items-center gap-1 disabled:opacity-40"
+        >
           <ChevronLeft className="h-4 w-4" /> Prev
         </button>
-        <button onClick={finish} className="px-4 py-2 rounded-lg bg-accent text-accent-foreground font-semibold text-sm flex items-center gap-2">
+        <button
+          onClick={finish}
+          className="px-4 py-2 rounded-lg bg-accent text-accent-foreground font-semibold text-sm flex items-center gap-2"
+        >
           <Square className="h-4 w-4" /> Finish
         </button>
-        <button disabled={idx === exercises.length - 1} onClick={() => updateLive({ exerciseIndex: idx + 1 })} className="text-sm text-muted-foreground flex items-center gap-1 disabled:opacity-40">
+        <button
+          disabled={idx === exercises.length - 1}
+          onClick={() => updateLive({ exerciseIndex: idx + 1 })}
+          className="text-sm text-muted-foreground flex items-center gap-1 disabled:opacity-40"
+        >
           Next <ChevronRight className="h-4 w-4" />
         </button>
       </div>
@@ -167,29 +246,61 @@ function Live() {
         <div className="text-xs uppercase tracking-wider text-muted-foreground mb-2">All sets</div>
         <div className="grid gap-1 text-sm">
           {ex.sets.map((s, i) => (
-            <div key={i} className={`flex justify-between px-2 py-1.5 rounded-md ${s.completed ? "bg-primary/10 text-primary" : ""}`}>
+            <div
+              key={i}
+              className={`flex justify-between px-2 py-1.5 rounded-md ${s.completed ? "bg-primary/10 text-primary" : ""}`}
+            >
               <span>Set {i + 1}</span>
-              <span>{s.weight}kg × {s.reps} {s.completed && "✓"}</span>
+              <span>
+                {s.weight}kg × {s.reps} {s.completed && "✓"}
+              </span>
             </div>
           ))}
         </div>
       </GlassCard>
 
       <div className="mt-6">
-        <Link to="/rep-counter" className="text-xs text-muted-foreground underline">Open free rep counter →</Link>
+        <Link to="/rep-counter" className="text-xs text-muted-foreground underline">
+          Open free rep counter →
+        </Link>
       </div>
     </AppLayout>
   );
 }
 
-function Counter({ label, value, step = 1, onChange }: { label: string; value: number; step?: number; onChange: (v: number) => void }) {
+function Counter({
+  label,
+  value,
+  step = 1,
+  onChange,
+}: {
+  label: string;
+  value: number;
+  step?: number;
+  onChange: (v: number) => void;
+}) {
   return (
     <div className="text-center">
       <div className="text-[10px] uppercase tracking-wider text-muted-foreground mb-1">{label}</div>
       <div className="flex items-center justify-center gap-2">
-        <button onClick={() => onChange(value - step)} className="h-11 w-11 rounded-full bg-secondary/60 grid place-items-center active:scale-95 transition"><Minus className="h-4 w-4" /></button>
-        <input value={value} type="number" onChange={(e) => onChange(Number(e.target.value) || 0)} className="w-20 text-3xl font-bold bg-transparent text-center outline-none" />
-        <button onClick={() => onChange(value + step)} className="h-11 w-11 rounded-full bg-primary/20 text-primary grid place-items-center active:scale-95 transition"><Plus className="h-4 w-4" /></button>
+        <button
+          onClick={() => onChange(value - step)}
+          className="h-11 w-11 rounded-full bg-secondary/60 grid place-items-center active:scale-95 transition"
+        >
+          <Minus className="h-4 w-4" />
+        </button>
+        <input
+          value={value}
+          type="number"
+          onChange={(e) => onChange(Number(e.target.value) || 0)}
+          className="w-20 text-3xl font-bold bg-transparent text-center outline-none"
+        />
+        <button
+          onClick={() => onChange(value + step)}
+          className="h-11 w-11 rounded-full bg-primary/20 text-primary grid place-items-center active:scale-95 transition"
+        >
+          <Plus className="h-4 w-4" />
+        </button>
       </div>
     </div>
   );

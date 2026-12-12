@@ -6,8 +6,9 @@ import {
   useRouter,
   HeadContent,
   Scripts,
+  type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useMemo, type ReactNode } from "react";
 
 import appCssUrl from "../styles.css?url";
 // Dev proxy strips the browser's `Accept: text/css` header, so Vite's
@@ -38,12 +39,17 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
-  console.error(error);
+function toError(value: unknown): Error {
+  return value instanceof Error ? value : new Error(String(value));
+}
+
+function ErrorComponent({ error, reset }: ErrorComponentProps) {
+  const err = useMemo(() => toError(error), [error]);
+  console.error(err);
   const router = useRouter();
   useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
-  }, [error]);
+    reportLovableError(err, { boundary: "tanstack_root_error_component" });
+  }, [err]);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -82,17 +88,37 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Iron — Gym Tracker" },
-      { name: "description", content: "Track workouts, PRs, nutrition, creatine and progress — a premium mobile-first gym tracker." },
+      {
+        name: "description",
+        content:
+          "Track workouts, PRs, nutrition, creatine and progress — a premium mobile-first gym tracker.",
+      },
       { name: "theme-color", content: "#0f1216" },
       { property: "og:title", content: "Iron — Gym Tracker" },
-      { property: "og:description", content: "Track workouts, PRs, nutrition, creatine and progress — a premium mobile-first gym tracker." },
+      {
+        property: "og:description",
+        content:
+          "Track workouts, PRs, nutrition, creatine and progress — a premium mobile-first gym tracker.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
       { name: "twitter:title", content: "Iron — Gym Tracker" },
-      { name: "twitter:description", content: "Track workouts, PRs, nutrition, creatine and progress — a premium mobile-first gym tracker." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/8bb46d8a-d4b6-4d6e-a363-39b76374f5ab/id-preview-d1442f9d--fd0f40b1-7518-434c-9f5f-cdb7a17a78e0.lovable.app-1784272662102.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/8bb46d8a-d4b6-4d6e-a363-39b76374f5ab/id-preview-d1442f9d--fd0f40b1-7518-434c-9f5f-cdb7a17a78e0.lovable.app-1784272662102.png" },
+      {
+        name: "twitter:description",
+        content:
+          "Track workouts, PRs, nutrition, creatine and progress — a premium mobile-first gym tracker.",
+      },
+      {
+        property: "og:image",
+        content:
+          "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/8bb46d8a-d4b6-4d6e-a363-39b76374f5ab/id-preview-d1442f9d--fd0f40b1-7518-434c-9f5f-cdb7a17a78e0.lovable.app-1784272662102.png",
+      },
+      {
+        name: "twitter:image",
+        content:
+          "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/8bb46d8a-d4b6-4d6e-a363-39b76374f5ab/id-preview-d1442f9d--fd0f40b1-7518-434c-9f5f-cdb7a17a78e0.lovable.app-1784272662102.png",
+      },
     ],
     links: [
       {

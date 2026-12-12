@@ -39,7 +39,14 @@ export function ProgressRing({
             <stop offset="100%" stopColor="oklch(0.72 0.17 200)" />
           </linearGradient>
         </defs>
-        <circle cx={size / 2} cy={size / 2} r={r} stroke="oklch(1 0 0 / 0.08)" strokeWidth={stroke} fill="none" />
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={r}
+          stroke="oklch(1 0 0 / 0.08)"
+          strokeWidth={stroke}
+          fill="none"
+        />
         <circle
           cx={size / 2}
           cy={size / 2}
@@ -56,7 +63,11 @@ export function ProgressRing({
       <div className="absolute inset-0 grid place-items-center text-center">
         <div>
           <div className="text-2xl font-bold tracking-tight">{label}</div>
-          {sublabel && <div className="text-[10px] uppercase tracking-wider text-muted-foreground">{sublabel}</div>}
+          {sublabel && (
+            <div className="text-[10px] uppercase tracking-wider text-muted-foreground">
+              {sublabel}
+            </div>
+          )}
         </div>
       </div>
     </div>
