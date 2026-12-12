@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { AppLayout } from "@/components/AppLayout";
 import { GlassCard } from "@/components/GlassCard";
 import { useStore, type Split, type PlanExercise, type WorkoutPlan } from "@/lib/store";
-import { EXERCISE_LIBRARY } from "@/lib/exercises";
+import { fullCatalog } from "@/lib/catalog";
 import { useState } from "react";
 import { Copy, Plus, Trash2, ArrowUp, ArrowDown, Star } from "lucide-react";
 import { toast } from "sonner";
@@ -108,6 +108,8 @@ function PlanEditor({
   isToday: boolean;
   onSetToday: () => void;
 }) {
+  const customExercises = useStore((st) => st.customExercises);
+  const catalog = fullCatalog(customExercises);
   const [picking, setPicking] = useState(false);
   const updateEx = (idx: number, patch: Partial<PlanExercise>) => {
     const next = [...plan.exercises];
@@ -125,7 +127,7 @@ function PlanEditor({
     onChange({ exercises: plan.exercises.filter((_, i) => i !== idx) });
   };
   const addExercise = (libId: string) => {
-    const ex = EXERCISE_LIBRARY.find((e) => e.id === libId)!;
+    const ex = catalog.find((e) => e.id === libId)!;
     const pe: PlanExercise = {
       id: `${libId}-${Math.random().toString(36).slice(2, 8)}`,
       exerciseId: libId,
@@ -273,7 +275,7 @@ function PlanEditor({
           <div className="rounded-xl border border-border/60 p-3 max-h-64 overflow-auto">
             <div className="text-xs mb-2 text-muted-foreground">Add exercise</div>
             <div className="grid gap-1">
-              {EXERCISE_LIBRARY.map((e) => (
+              {catalog.map((e) => (
                 <button
                   key={e.id}
                   onClick={() => addExercise(e.id)}

@@ -57,9 +57,6 @@ function Dashboard() {
     <AppLayout>
       <div className="flex items-end justify-between mb-6">
         <div>
-          <div className="text-xs uppercase tracking-wider text-muted-foreground">
-            {format(today, "EEEE, MMM d")}
-          </div>
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">
             Hey, ready to <span className="gradient-text">lift</span>?
           </h1>
@@ -84,7 +81,7 @@ function Dashboard() {
           />
           <div className="min-w-0 flex-1">
             <div className="text-xs uppercase tracking-wider text-muted-foreground">
-              Today's Workout
+              Today's Workout · {format(today, "EEE, MMM d")}
             </div>
             <div className="text-xl font-bold truncate">{todaysPlan?.name ?? "Rest Day"}</div>
             <div className="text-sm text-muted-foreground">{todaysPlan?.muscleGroup}</div>
@@ -104,6 +101,12 @@ function Dashboard() {
                 className="inline-flex min-h-11 items-center px-4 py-2 rounded-lg text-sm font-medium border border-border hover:bg-white/5 active:bg-white/5"
               >
                 Change
+              </Link>
+              <Link
+                to="/quick-log"
+                className="inline-flex min-h-11 items-center px-4 py-2 rounded-lg text-sm font-medium border border-border hover:bg-white/5 active:bg-white/5"
+              >
+                Quick log
               </Link>
             </div>
           </div>

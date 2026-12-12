@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { AppLayout } from "@/components/AppLayout";
 import { GlassCard } from "@/components/GlassCard";
 import { useStore, fmtDuration } from "@/lib/store";
@@ -91,8 +91,23 @@ function History() {
       )}
 
       {filtered.length === 0 ? (
-        <GlassCard className="text-center text-muted-foreground py-10">
-          No workouts yet. Start one from the dashboard.
+        <GlassCard className="text-center py-10">
+          <p className="text-muted-foreground">No workouts yet.</p>
+          <div className="mt-4 flex flex-wrap justify-center gap-2">
+            <Link
+              to="/workout"
+              className="min-h-11 inline-flex items-center px-4 rounded-xl text-sm font-semibold text-primary-foreground"
+              style={{ background: "var(--gradient-primary)" }}
+            >
+              Start a workout
+            </Link>
+            <Link
+              to="/quick-log"
+              className="min-h-11 inline-flex items-center px-4 rounded-xl text-sm font-medium border border-border"
+            >
+              Quick log
+            </Link>
+          </div>
         </GlassCard>
       ) : (
         <div className="space-y-3">

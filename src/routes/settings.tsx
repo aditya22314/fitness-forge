@@ -8,6 +8,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { wipeCloudData } from "@/lib/sync.functions";
+import { clearPhotos } from "@/lib/photos";
 
 export const Route = createFileRoute("/settings")({
   head: () => ({ meta: [{ title: "Settings — Iron" }] }),
@@ -160,6 +161,7 @@ function SettingsPage() {
           onClick={async () => {
             if (!confirm("Erase all data? This also clears your cloud backup.")) return;
             clearAll();
+            void clearPhotos().catch(() => undefined);
             try {
               if (user) await wipeCloud();
               toast("All data cleared");

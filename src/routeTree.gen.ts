@@ -19,6 +19,7 @@ import { Route as MeasurementsRouteImport } from './routes/measurements'
 import { Route as NutritionRouteImport } from './routes/nutrition'
 import { Route as PlannerRouteImport } from './routes/planner'
 import { Route as ProgressRouteImport } from './routes/progress'
+import { Route as QuickLogRouteImport } from './routes/quick-log'
 import { Route as RepCounterRouteImport } from './routes/rep-counter'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SupplementsRouteImport } from './routes/supplements'
@@ -74,6 +75,11 @@ const ProgressRoute = ProgressRouteImport.update({
   path: '/progress',
   getParentRoute: () => rootRouteImport,
 } as any)
+const QuickLogRoute = QuickLogRouteImport.update({
+  id: '/quick-log',
+  path: '/quick-log',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RepCounterRoute = RepCounterRouteImport.update({
   id: '/rep-counter',
   path: '/rep-counter',
@@ -106,6 +112,7 @@ export interface FileRoutesByFullPath {
   '/nutrition': typeof NutritionRoute
   '/planner': typeof PlannerRoute
   '/progress': typeof ProgressRoute
+  '/quick-log': typeof QuickLogRoute
   '/rep-counter': typeof RepCounterRoute
   '/settings': typeof SettingsRoute
   '/supplements': typeof SupplementsRoute
@@ -122,6 +129,7 @@ export interface FileRoutesByTo {
   '/nutrition': typeof NutritionRoute
   '/planner': typeof PlannerRoute
   '/progress': typeof ProgressRoute
+  '/quick-log': typeof QuickLogRoute
   '/rep-counter': typeof RepCounterRoute
   '/settings': typeof SettingsRoute
   '/supplements': typeof SupplementsRoute
@@ -139,6 +147,7 @@ export interface FileRoutesById {
   '/nutrition': typeof NutritionRoute
   '/planner': typeof PlannerRoute
   '/progress': typeof ProgressRoute
+  '/quick-log': typeof QuickLogRoute
   '/rep-counter': typeof RepCounterRoute
   '/settings': typeof SettingsRoute
   '/supplements': typeof SupplementsRoute
@@ -157,6 +166,7 @@ export interface FileRouteTypes {
     | '/nutrition'
     | '/planner'
     | '/progress'
+    | '/quick-log'
     | '/rep-counter'
     | '/settings'
     | '/supplements'
@@ -173,6 +183,7 @@ export interface FileRouteTypes {
     | '/nutrition'
     | '/planner'
     | '/progress'
+    | '/quick-log'
     | '/rep-counter'
     | '/settings'
     | '/supplements'
@@ -189,6 +200,7 @@ export interface FileRouteTypes {
     | '/nutrition'
     | '/planner'
     | '/progress'
+    | '/quick-log'
     | '/rep-counter'
     | '/settings'
     | '/supplements'
@@ -206,6 +218,7 @@ export interface RootRouteChildren {
   NutritionRoute: typeof NutritionRoute
   PlannerRoute: typeof PlannerRoute
   ProgressRoute: typeof ProgressRoute
+  QuickLogRoute: typeof QuickLogRoute
   RepCounterRoute: typeof RepCounterRoute
   SettingsRoute: typeof SettingsRoute
   SupplementsRoute: typeof SupplementsRoute
@@ -284,6 +297,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProgressRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/quick-log': {
+      id: '/quick-log'
+      path: '/quick-log'
+      fullPath: '/quick-log'
+      preLoaderRoute: typeof QuickLogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/rep-counter': {
       id: '/rep-counter'
       path: '/rep-counter'
@@ -326,6 +346,7 @@ const rootRouteChildren: RootRouteChildren = {
   NutritionRoute: NutritionRoute,
   PlannerRoute: PlannerRoute,
   ProgressRoute: ProgressRoute,
+  QuickLogRoute: QuickLogRoute,
   RepCounterRoute: RepCounterRoute,
   SettingsRoute: SettingsRoute,
   SupplementsRoute: SupplementsRoute,
