@@ -80,7 +80,7 @@ function Live() {
                   startWorkout(p.id);
                   toast.success(`Started ${p.name}`);
                 }}
-                className="text-left rounded-xl border border-border/60 p-3 hover:bg-white/5 flex items-center justify-between"
+                className="text-left min-h-16 rounded-xl border border-border/60 p-4 active:bg-white/5 hover:bg-white/5 flex items-center justify-between"
               >
                 <div>
                   <div className="font-semibold">{p.name}</div>
@@ -138,11 +138,14 @@ function Live() {
 
   return (
     <AppLayout>
-      <div className="flex items-center justify-between mb-4">
-        <Link to="/" className="text-sm text-muted-foreground flex items-center gap-1">
+      <div className="flex items-center justify-between gap-2 mb-3">
+        <Link
+          to="/"
+          className="min-h-11 inline-flex items-center gap-1 px-3 -ml-3 rounded-xl text-sm text-muted-foreground active:bg-white/5"
+        >
           <X className="h-4 w-4" /> Exit
         </Link>
-        <div className="text-sm flex items-center gap-2">
+        <div className="text-base font-semibold flex items-center gap-2 tabular-nums">
           <Timer className="h-4 w-4 text-primary" />
           {fmtDuration(elapsed)}
         </div>
@@ -151,25 +154,25 @@ function Live() {
             cancelWorkout();
             toast("Cancelled");
           }}
-          className="text-xs text-muted-foreground"
+          className="min-h-11 inline-flex items-center px-3 -mr-3 rounded-xl text-sm text-muted-foreground active:bg-white/5"
         >
           Cancel
         </button>
       </div>
 
-      <GlassCard className="mb-4">
+      <GlassCard className="mb-3">
         <div className="flex items-center gap-4">
           <ProgressRing
             value={totalSets ? doneSets / totalSets : 0}
             label={`${doneSets}/${totalSets}`}
             sublabel="Sets"
-            size={100}
+            size={96}
           />
           <div className="min-w-0">
             <div className="text-xs uppercase tracking-wider text-muted-foreground">
               Exercise {idx + 1} / {exercises.length}
             </div>
-            <div className="text-2xl font-bold truncate">{ex.name}</div>
+            <div className="text-2xl font-bold leading-tight break-words">{ex.name}</div>
             <div className="text-sm text-muted-foreground">
               Set {currentSet + 1} of {ex.sets.length}
             </div>
@@ -189,7 +192,7 @@ function Live() {
       </div>
 
       <GlassCard className="mb-3">
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid gap-5">
           <Counter
             label="Reps"
             value={set.reps}
@@ -202,56 +205,26 @@ function Live() {
             onChange={(v) => patchSet({ weight: Math.max(0, v) })}
           />
         </div>
-        <div className="mt-4 flex gap-2">
-          <button
-            onClick={completeSet}
-            className="flex-1 py-3 rounded-xl font-semibold text-primary-foreground flex items-center justify-center gap-2"
-            style={{ background: "var(--gradient-primary)", boxShadow: "var(--shadow-glow)" }}
-          >
-            <Check className="h-4 w-4" /> Complete Set
-          </button>
-          <button
-            onClick={skipExercise}
-            className="px-4 rounded-xl border border-border flex items-center gap-1 text-sm"
-          >
-            <SkipForward className="h-4 w-4" />
-          </button>
-        </div>
       </GlassCard>
 
-      <div className="flex justify-between items-center mb-3">
-        <button
-          disabled={idx === 0}
-          onClick={() => updateLive({ exerciseIndex: idx - 1 })}
-          className="text-sm text-muted-foreground flex items-center gap-1 disabled:opacity-40"
-        >
-          <ChevronLeft className="h-4 w-4" /> Prev
-        </button>
-        <button
-          onClick={finish}
-          className="px-4 py-2 rounded-lg bg-accent text-accent-foreground font-semibold text-sm flex items-center gap-2"
-        >
-          <Square className="h-4 w-4" /> Finish
-        </button>
-        <button
-          disabled={idx === exercises.length - 1}
-          onClick={() => updateLive({ exerciseIndex: idx + 1 })}
-          className="text-sm text-muted-foreground flex items-center gap-1 disabled:opacity-40"
-        >
-          Next <ChevronRight className="h-4 w-4" />
-        </button>
-      </div>
-
-      <GlassCard>
-        <div className="text-xs uppercase tracking-wider text-muted-foreground mb-2">All sets</div>
-        <div className="grid gap-1 text-sm">
+      <GlassCard className="mb-3">
+        <div className="flex items-center justify-between mb-1">
+          <div className="text-xs uppercase tracking-wider text-muted-foreground">All sets</div>
+          <button
+            onClick={skipExercise}
+            className="min-h-11 inline-flex items-center gap-1 px-3 -mr-3 rounded-lg text-sm text-muted-foreground active:bg-white/5"
+          >
+            <SkipForward className="h-4 w-4" /> Skip exercise
+          </button>
+        </div>
+        <div className="grid text-sm">
           {ex.sets.map((s, i) => (
             <div
               key={i}
-              className={`flex justify-between px-2 py-1.5 rounded-md ${s.completed ? "bg-primary/10 text-primary" : ""}`}
+              className={`flex min-h-11 items-center justify-between px-3 rounded-lg ${s.completed ? "bg-primary/10 text-primary" : ""}`}
             >
               <span>Set {i + 1}</span>
-              <span>
+              <span className="tabular-nums">
                 {s.weight}kg × {s.reps} {s.completed && "✓"}
               </span>
             </div>
@@ -259,10 +232,51 @@ function Live() {
         </div>
       </GlassCard>
 
-      <div className="mt-6">
-        <Link to="/rep-counter" className="text-xs text-muted-foreground underline">
+      <div className="mt-4 mb-2">
+        <Link
+          to="/rep-counter"
+          className="inline-flex min-h-11 items-center text-sm text-muted-foreground underline"
+        >
           Open free rep counter →
         </Link>
+      </div>
+
+      {/* Reserve room so the last content is not hidden behind the action dock on phones. */}
+      <div className="h-44 lg:hidden" aria-hidden />
+
+      {/* Action dock: sits above the tab bar on phones so the main buttons are in thumb reach. */}
+      <div className="fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-30 border-t border-border/60 bg-background/95 px-4 pt-3 pb-2 backdrop-blur-md lg:static lg:mt-4 lg:border-0 lg:bg-transparent lg:px-0 lg:backdrop-blur-none">
+        <div className="mx-auto max-w-5xl">
+          <button
+            onClick={completeSet}
+            className="w-full min-h-16 rounded-2xl text-lg font-bold text-primary-foreground flex items-center justify-center gap-2 active:scale-[0.98] transition"
+            style={{ background: "var(--gradient-primary)", boxShadow: "var(--shadow-glow)" }}
+          >
+            <Check className="h-5 w-5" /> Complete Set
+          </button>
+          <div className="mt-2 grid grid-cols-3 gap-2">
+            <button
+              disabled={idx === 0}
+              onClick={() => updateLive({ exerciseIndex: idx - 1 })}
+              className="min-h-12 rounded-xl border border-border text-sm font-medium flex items-center justify-center gap-1 active:bg-white/5 disabled:opacity-40"
+            >
+              <ChevronLeft className="h-4 w-4" /> Prev
+            </button>
+            <button
+              onClick={finish}
+              className="min-h-12 rounded-xl bg-accent text-accent-foreground font-semibold text-sm flex items-center justify-center gap-2 active:scale-[0.98]"
+            >
+              <Square className="h-4 w-4" /> Finish
+            </button>
+            <button
+              disabled={idx === exercises.length - 1}
+              onClick={() => updateLive({ exerciseIndex: idx + 1 })}
+              className="min-h-12 rounded-xl border border-border text-sm font-medium flex items-center justify-center gap-1 active:bg-white/5 disabled:opacity-40"
+            >
+              Next <ChevronRight className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
       </div>
     </AppLayout>
   );
@@ -280,26 +294,30 @@ function Counter({
   onChange: (v: number) => void;
 }) {
   return (
-    <div className="text-center">
-      <div className="text-[10px] uppercase tracking-wider text-muted-foreground mb-1">{label}</div>
-      <div className="flex items-center justify-center gap-2">
+    <div>
+      <div className="text-xs uppercase tracking-wider text-muted-foreground mb-2">{label}</div>
+      <div className="grid grid-cols-[3.5rem_minmax(0,1fr)_3.5rem] items-center gap-2">
         <button
+          aria-label={`Decrease ${label}`}
           onClick={() => onChange(value - step)}
-          className="h-11 w-11 rounded-full bg-secondary/60 grid place-items-center active:scale-95 transition"
+          className="h-14 rounded-2xl bg-secondary/60 grid place-items-center active:scale-95 transition"
         >
-          <Minus className="h-4 w-4" />
+          <Minus className="h-6 w-6" />
         </button>
         <input
+          aria-label={label}
           value={value}
           type="number"
+          inputMode="decimal"
           onChange={(e) => onChange(Number(e.target.value) || 0)}
-          className="w-20 text-3xl font-bold bg-transparent text-center outline-none"
+          className="h-14 w-full min-w-0 text-4xl font-bold bg-transparent text-center outline-none tabular-nums"
         />
         <button
+          aria-label={`Increase ${label}`}
           onClick={() => onChange(value + step)}
-          className="h-11 w-11 rounded-full bg-primary/20 text-primary grid place-items-center active:scale-95 transition"
+          className="h-14 rounded-2xl bg-primary/20 text-primary grid place-items-center active:scale-95 transition"
         >
-          <Plus className="h-4 w-4" />
+          <Plus className="h-6 w-6" />
         </button>
       </div>
     </div>

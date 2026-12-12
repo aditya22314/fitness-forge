@@ -33,6 +33,7 @@ function RepCounter() {
         <div className="mt-8 grid grid-cols-3 gap-3">
           <button
             onClick={() => bump(-1)}
+            aria-label="Remove one rep"
             className="h-24 rounded-2xl bg-secondary/60 grid place-items-center active:scale-95 transition"
           >
             <Minus className="h-8 w-8" />
@@ -45,6 +46,7 @@ function RepCounter() {
             +1
           </button>
           <button
+            aria-label="Reset count"
             onClick={() => setReps(0)}
             className="h-24 rounded-2xl bg-secondary/60 grid place-items-center active:scale-95 transition"
           >
@@ -53,10 +55,10 @@ function RepCounter() {
         </div>
         <button
           onClick={() => bump(1)}
-          className="mt-4 w-full py-6 rounded-2xl text-xl font-bold text-primary-foreground active:scale-[0.98] transition"
+          className="mt-4 w-full min-h-16 py-5 rounded-2xl text-xl font-bold text-primary-foreground active:scale-[0.98] transition"
           style={{ background: "var(--gradient-primary)" }}
         >
-          Tap Anywhere To Count
+          Tap to count +1
         </button>
 
         <div className="mt-6 text-xs text-muted-foreground">

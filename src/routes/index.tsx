@@ -88,11 +88,11 @@ function Dashboard() {
             </div>
             <div className="text-xl font-bold truncate">{todaysPlan?.name ?? "Rest Day"}</div>
             <div className="text-sm text-muted-foreground">{todaysPlan?.muscleGroup}</div>
-            <div className="mt-3 flex gap-2">
+            <div className="mt-3 flex flex-wrap gap-2">
               {todaysPlan && (
                 <Link
                   to="/workout"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold text-primary-foreground"
+                  className="inline-flex min-h-11 items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold text-primary-foreground active:scale-[0.98] transition"
                   style={{ background: "var(--gradient-primary)", boxShadow: "var(--shadow-glow)" }}
                 >
                   <Play className="h-4 w-4" />
@@ -101,7 +101,7 @@ function Dashboard() {
               )}
               <Link
                 to="/planner"
-                className="inline-flex items-center px-4 py-2 rounded-lg text-sm font-medium border border-border hover:bg-white/5"
+                className="inline-flex min-h-11 items-center px-4 py-2 rounded-lg text-sm font-medium border border-border hover:bg-white/5 active:bg-white/5"
               >
                 Change
               </Link>

@@ -153,7 +153,7 @@ function PlanEditor({
             <select
               value={plan.split}
               onChange={(e) => onChange({ split: e.target.value as Split })}
-              className="bg-secondary/60 rounded-md px-2 py-1 text-xs"
+              className="min-h-11 min-w-0 bg-secondary/60 rounded-md px-2 py-2 text-sm"
             >
               {SPLITS.map((s) => (
                 <option key={s} value={s}>
@@ -165,7 +165,7 @@ function PlanEditor({
               placeholder="Muscle group"
               value={plan.muscleGroup}
               onChange={(e) => onChange({ muscleGroup: e.target.value })}
-              className="bg-secondary/60 rounded-md px-2 py-1 text-xs outline-none"
+              className="min-h-11 min-w-0 bg-secondary/60 rounded-md px-2 py-2 text-sm outline-none"
             />
           </div>
         </div>
@@ -178,14 +178,14 @@ function PlanEditor({
           </button>
           <button
             onClick={onDuplicate}
-            className="text-xs px-2 py-1 rounded-md border border-border flex items-center gap-1"
+            className="min-h-11 text-sm px-3 rounded-md border border-border flex items-center gap-1"
           >
             <Copy className="h-3 w-3" />
             Duplicate
           </button>
           <button
             onClick={onDelete}
-            className="text-xs px-2 py-1 rounded-md text-destructive border border-destructive/30 flex items-center gap-1"
+            className="min-h-11 text-sm px-3 rounded-md text-destructive border border-destructive/30 flex items-center gap-1"
           >
             <Trash2 className="h-3 w-3" />
             Delete
@@ -264,7 +264,7 @@ function PlanEditor({
               placeholder="Notes"
               value={ex.notes ?? ""}
               onChange={(e) => updateEx(idx, { notes: e.target.value })}
-              className="mt-2 w-full bg-secondary/40 rounded-md px-2 py-1.5 text-xs outline-none"
+              className="mt-2 w-full min-h-11 bg-secondary/40 rounded-md px-2 py-2 text-sm outline-none"
             />
           </div>
         ))}
@@ -314,7 +314,7 @@ function Field({
         type="number"
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full bg-secondary/60 rounded-md px-2 py-1.5 outline-none focus:ring-1 focus:ring-primary"
+        className="w-full min-h-11 bg-secondary/60 rounded-md px-2 py-2 outline-none focus:ring-1 focus:ring-primary"
       />
     </label>
   );
