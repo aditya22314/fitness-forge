@@ -8,7 +8,7 @@
  *
  * Bump CACHE_VERSION whenever this file's caching rules change.
  */
-const CACHE_VERSION = "iron-shell-v1";
+const CACHE_VERSION = "iron-shell-v2";
 const CACHE = CACHE_VERSION;
 
 // Pages cached on install (best effort) so every main screen opens offline.
@@ -26,6 +26,7 @@ const SHELL_ROUTES = [
   "/settings",
   "/workout",
   "/rep-counter",
+  "/quick-log",
   "/auth",
 ];
 const STATIC_FILES = [
