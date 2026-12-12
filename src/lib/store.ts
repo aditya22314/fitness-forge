@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
-import { EXERCISE_LIBRARY } from "./exercises";
+import { EXERCISE_LIBRARY, type LibraryExercise } from "./exercises";
+import { localDayKey } from "./catalog";
 
 export type Split = "Push" | "Pull" | "Legs" | "Upper" | "Lower" | "Full Body" | "Custom";
 
@@ -99,6 +100,7 @@ export interface LiveWorkout {
 
 interface StoreState {
   plans: WorkoutPlan[];
+  customExercises: LibraryExercise[];
   history: HistoryEntry[];
   measurements: Measurement[];
   nutrition: NutritionEntry[];
@@ -121,7 +123,22 @@ interface StoreState {
   finishWorkout: () => HistoryEntry | null;
   cancelWorkout: () => void;
 
+  addCustomExercise: (e: LibraryExercise) => void;
+  removeCustomExercise: (id: string) => void;
+
+  quickLog: (q: {
+    name: string;
+    exerciseId?: string;
+    muscle?: string;
+    reps: number;
+    weight: number;
+  }) => void;
+  removeQuickSet: (exIndex: number, setIndex: number) => void;
+
   addMeasurement: (m: Measurement) => void;
+  logWeight: (kg: number, ts?: number) => void;
+  clearMeasurementWeight: (index: number) => void;
+  removeMeasurement: (index: number) => void;
   logNutrition: (e: NutritionEntry) => void;
   addWater: (liters: number) => void;
 
@@ -226,6 +243,7 @@ export const useStore = create<StoreState>()(
   persist(
     (set, get) => ({
       plans: seedPlans(),
+      customExercises: [],
       history: [],
       measurements: [
         { date: Date.now(), weight: 78, bodyFat: 18, chest: 100, waist: 82, arms: 36, thighs: 58 },
@@ -318,7 +336,83 @@ export const useStore = create<StoreState>()(
       },
       cancelWorkout: () => set({ live: null }),
 
+      addCustomExercise: (e) => set({ customExercises: [...get().customExercises, e] }),
+      removeCustomExercise: (id) =>
+        set({ customExercises: get().customExercises.filter((e) => e.id !== id) }),
+
+      quickLog: (q) => {
+        const now = Date.now();
+        const id = `quick-${localDayKey(now)}`;
+        const existing = get().history.find((h) => h.id === id);
+        const key = (q.exerciseId ?? q.name).trim().toLowerCase();
+        const newSet: SetEntry = { reps: q.reps, weight: q.weight, completed: true };
+        const exercises = [...(existing?.exercises ?? [])];
+        const idx = exercises.findIndex((e) => (e.exerciseId || e.name).toLowerCase() === key);
+        if (idx >= 0) {
+          exercises[idx] = { ...exercises[idx], sets: [...exercises[idx].sets, newSet] };
+        } else {
+          exercises.push({
+            id: `${key}-${Math.random().toString(36).slice(2, 8)}`,
+            exerciseId: q.exerciseId ?? key,
+            name: q.name.trim(),
+            muscle: q.muscle ?? "",
+            sets: [newSet],
+            targetReps: q.reps,
+            targetWeight: q.weight,
+            restSec: 0,
+          });
+        }
+        const entry: HistoryEntry = {
+          id,
+          name: "Quick log",
+          date: now,
+          durationSec: 0,
+          totalVolume: volumeOf(exercises),
+          exercises,
+          prsAchieved: [],
+          calories: 0,
+        };
+        set({ history: [entry, ...get().history.filter((h) => h.id !== id)] });
+      },
+      removeQuickSet: (exIndex, setIndex) => {
+        const id = `quick-${localDayKey(Date.now())}`;
+        const entry = get().history.find((h) => h.id === id);
+        if (!entry) return;
+        const exercises = entry.exercises
+          .map((e, i) =>
+            i === exIndex ? { ...e, sets: e.sets.filter((_, j) => j !== setIndex) } : e,
+          )
+          .filter((e) => e.sets.length > 0);
+        const rest = get().history.filter((h) => h.id !== id);
+        set({
+          history: exercises.length
+            ? [{ ...entry, exercises, totalVolume: volumeOf(exercises) }, ...rest]
+            : rest,
+        });
+      },
+
       addMeasurement: (m) => set({ measurements: [...get().measurements, m] }),
+      logWeight: (kg, ts = Date.now()) => {
+        const day = localDayKey(ts);
+        const list = [...get().measurements];
+        const idx = list.findIndex((m) => localDayKey(m.date) === day);
+        if (idx >= 0) list[idx] = { ...list[idx], weight: kg };
+        else list.push({ date: ts, weight: kg });
+        list.sort((a, b) => a.date - b.date);
+        set({ measurements: list });
+      },
+      clearMeasurementWeight: (index) => {
+        const next = get().measurements.flatMap((m, i) => {
+          if (i !== index) return [m];
+          const hasOther = Object.entries(m).some(
+            ([k, v]) => k !== "date" && k !== "weight" && v !== undefined,
+          );
+          return hasOther ? [{ ...m, weight: undefined }] : [];
+        });
+        set({ measurements: next });
+      },
+      removeMeasurement: (index) =>
+        set({ measurements: get().measurements.filter((_, i) => i !== index) }),
       logNutrition: (e) => {
         const rest = get().nutrition.filter((n) => n.date !== e.date);
         set({ nutrition: [...rest, e] });
@@ -367,6 +461,7 @@ export const useStore = create<StoreState>()(
       clearAll: () =>
         set({
           plans: seedPlans(),
+          customExercises: [],
           history: [],
           measurements: [],
           nutrition: [],
@@ -395,6 +490,12 @@ export const useStore = create<StoreState>()(
 );
 
 // ---- helpers ----
+function volumeOf(exercises: PlanExercise[]): number {
+  let total = 0;
+  for (const e of exercises) for (const s of e.sets) if (s.completed) total += s.reps * s.weight;
+  return total;
+}
+
 export function computeStreak(dates: number[]): number {
   if (!dates.length) return 0;
   const days = new Set(dates.map((d) => new Date(d).toISOString().slice(0, 10)));

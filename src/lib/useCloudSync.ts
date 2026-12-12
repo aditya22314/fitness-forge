@@ -26,6 +26,7 @@ const syncedKey = (uid: string) => `gym-tracker-synced-at:${uid}`;
 /** Keys of the store that represent user data (actions and live session excluded). */
 const DATA_KEYS = [
   "plans",
+  "customExercises",
   "history",
   "measurements",
   "nutrition",
